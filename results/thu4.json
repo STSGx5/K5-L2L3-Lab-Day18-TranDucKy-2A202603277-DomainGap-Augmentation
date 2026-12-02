@@ -1,0 +1,87 @@
+{
+  "name": "thu4",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Dán thêm xe và người nhỏ cắt từ simulator vào ảnh thật để tăng số vật nhỏ, dày như ảnh thật.",
+    "real": 1,
+    "synth": {
+      "count": 200
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_v": 0.4
+    },
+    "offline": {
+      "copies": 1,
+      "apply_to": "real",
+      "paste_car": 3,
+      "paste_person": 2
+    },
+    "iterations": 400,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 30,
+    "synth": 200,
+    "augmented": 30
+  },
+  "device": "0",
+  "train_seconds": 79,
+  "labels": "b3770924079a",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 14,
+        "tp": 7,
+        "fp": 9,
+        "ap50": 43.1,
+        "recall": 50.0,
+        "precision": 43.8
+      },
+      "car": {
+        "support": 90,
+        "tp": 62,
+        "fp": 13,
+        "ap50": 75.0,
+        "recall": 68.9,
+        "precision": 82.7
+      },
+      "all": {
+        "support": 104,
+        "tp": 69,
+        "fp": 22,
+        "ap50": 59.0,
+        "recall": 66.3,
+        "precision": 75.8
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 25,
+        "fp": 1,
+        "ap50": 99.7,
+        "recall": 96.2,
+        "precision": 96.2
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 47,
+        "fp": 1,
+        "ap50": 99.8,
+        "recall": 97.9,
+        "precision": 97.9
+      }
+    }
+  }
+}

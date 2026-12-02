@@ -1,0 +1,82 @@
+{
+  "name": "thu3",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Thêm lật ngang và đổi độ sáng lúc train để model bớt phụ thuộc ánh sáng của simulator.",
+    "real": 1,
+    "synth": {
+      "count": 200
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_v": 0.4
+    },
+    "offline": {},
+    "iterations": 400,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 30,
+    "synth": 200,
+    "augmented": 0
+  },
+  "device": "0",
+  "train_seconds": 80,
+  "labels": "b3770924079a",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 14,
+        "tp": 5,
+        "fp": 6,
+        "ap50": 41.8,
+        "recall": 35.7,
+        "precision": 45.5
+      },
+      "car": {
+        "support": 90,
+        "tp": 57,
+        "fp": 24,
+        "ap50": 69.9,
+        "recall": 63.3,
+        "precision": 70.4
+      },
+      "all": {
+        "support": 104,
+        "tp": 62,
+        "fp": 30,
+        "ap50": 55.9,
+        "recall": 59.6,
+        "precision": 67.4
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 24,
+        "fp": 1,
+        "ap50": 99.2,
+        "recall": 92.3,
+        "precision": 96.0
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 46,
+        "fp": 1,
+        "ap50": 99.6,
+        "recall": 95.8,
+        "precision": 97.9
+      }
+    }
+  }
+}

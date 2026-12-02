@@ -1,0 +1,15 @@
+{
+  "note": "Thêm lật ngang và đổi độ sáng lúc train để model bớt phụ thuộc ánh sáng của simulator.",
+  "real": 1,
+  "synth": {
+    "count": 200
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_v": 0.4
+  },
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}
