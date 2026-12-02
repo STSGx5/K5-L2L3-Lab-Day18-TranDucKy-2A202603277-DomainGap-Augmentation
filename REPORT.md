@@ -2,9 +2,9 @@
 
 Giữ đúng bốn mục dưới đây. Mỗi mục cần ít nhất 80 ký tự văn xuôi. Bảng, tiêu đề và dòng gợi ý không được tính. Thay các dấu `…` ở chỗ cần điền.
 
-Mã số: 2A202603277
-Link fork GitHub: https://github.com/STSGx5/K5-L2L3-Lab-Day18-TranDucKy-2A202603277-DomainGap-Augmentation.git
-Nơi train và thiết bị (CPU/GPU): GG Colab 
++ Mã số: 2A202603277
++ Link fork GitHub: https://github.com/STSGx5/K5-L2L3-Lab-Day18-TranDucKy-2A202603277-DomainGap-Augmentation.git
++ Nơi train và thiết bị (CPU/GPU): GG Colab 
 
 ## 1. Dữ liệu và rà nhãn
 
