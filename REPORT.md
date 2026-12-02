@@ -2,15 +2,22 @@
 
 Giữ đúng bốn mục dưới đây. Mỗi mục cần ít nhất 80 ký tự văn xuôi. Bảng, tiêu đề và dòng gợi ý không được tính. Thay các dấu `…` ở chỗ cần điền.
 
-Mã số: …
-Link fork GitHub: …
-Nơi train và thiết bị (CPU/GPU): …
+Mã số: 2A202603277
+Link fork GitHub: https://github.com/STSGx5/K5-L2L3-Lab-Day18-TranDucKy-2A202603277-DomainGap-Augmentation.git
+Nơi train và thiết bị (CPU/GPU): GG Colab 
 
 ## 1. Dữ liệu và rà nhãn
 
 > Ghi số box giữ, chỉnh, thêm và xóa từ lệnh `labels`. Nêu lỗi gán nhãn và một trường hợp khó quyết định. Dẫn ít nhất hai tên ảnh.
 
-…
+Kết quả lệnh `python scripts/lab.py labels` so với nhãn YOLO26x gán sẵn:
+
+| Tập | Giữ nguyên | Chỉnh | Thêm | Xóa | Nhãn cuối |
+|---|---:|---:|---:|---:|---|
+| test_real (24 ảnh) | 99 | 5 | 0 | 39 | 90 car, 14 person (104 box) |
+| real_train (30 ảnh) | 124 | 0 | 3 | 53 | 122 car, 5 person (127 box) |
+
+Lỗi chính của nhãn gán sẵn là gán thừa, nên số box bị xóa lớn hơn nhiều so với số box thêm. Ở tập `test_real`, 18 trong 32 box `person` bị xóa: các hình người rất nhỏ, mờ hoặc bị cây che trong ảnh r011 (4 người), r015 (3 người) và r032 (2 người), cùng với những vật không phải người đi bộ. Ở r019, model gán một ô tô lớn ở góc dưới bên trái nhưng đó chính là nắp capo xe quay phim nên tôi xóa; ở r019 tôi còn xóa thêm 4 xe quá nhỏ ở xa. Tập `real_train` có 45 box `car` và 8 box `person` bị xóa, phần lớn là xe nhỏ ở xa hoặc bị che khuất, ví dụ r059 (4 xe), r057 và r062 (3 xe mỗi ảnh). Tôi chỉ thêm 3 box ở tập train, điển hình là hai người đi bộ bị bỏ sót ở r058. Vì vậy tập train chỉ còn 5 người so với 122 xe, rất lệch lớp, điều này giải thích vì sao AP50 của `person` ở các lượt sau dao động mạnh. Một ca khó quyết định là r014: ảnh có vật trắng bị cắt ở mép trái và một hình người nhỏ gần ngôi nhà ở xa, vừa nhỏ vừa lẫn nền nên khó biết có đạt ngưỡng khoảng 12×12 pixel hay không, và cuối cùng tôi xóa hết nên ảnh này không có nhãn (r034 cũng vậy). Ở r011, hình tạo dáng người đứng cạnh gốc cây bên phải cũng khó, vì không rõ đó là người đi bộ hay người đang đi xe đạp.
 
 ## 2. Baseline và domain gap
 
